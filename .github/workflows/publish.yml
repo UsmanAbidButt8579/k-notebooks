@@ -1,0 +1,31 @@
+name: Publish next notebook
+
+on:
+  schedule:
+    - cron: '30 7 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install kaggle
+      - name: Publish the oldest notebook in queue/
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+          KAGGLE_VISIBILITY: ${{ vars.KAGGLE_VISIBILITY }}
+        run: python scripts/publish_next.py
+      - name: Save the result in the repo
+        run: |
+          git config user.name "notebook-bot"
+          git config user.email "notebook-bot@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Publish queued notebook"
+          git push
