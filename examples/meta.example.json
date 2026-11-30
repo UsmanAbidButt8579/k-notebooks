@@ -1,0 +1,9 @@
+{
+  "title": "Board Game Myths, Tested: What Really Makes a Game Highly Rated?",
+  "notebook_slug": "board-game-myths-tested",
+  "dataset_title": "Board Game Ratings & Details (BoardGameGeek, TidyTuesday)",
+  "dataset_slug": "board-game-ratings-and-details",
+  "dataset_subtitle": "BoardGameGeek ratings and details for about 21,600 games",
+  "license": "other",
+  "source_note": "TidyTuesday 2022-01-25, originally BoardGameGeek"
+}
