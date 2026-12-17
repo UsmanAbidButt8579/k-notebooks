@@ -1,0 +1,8 @@
+{
+  "title": "Finding Blade-Passing-Frequency Tones in Noisy Signals: FFT, Windowing and Welch",
+  "notebook_slug": "bpf-tone-detection-fft-welch",
+  "dataset_title": "Not used (synthetic signal generated in the notebook)",
+  "dataset_slug": "none-synthetic",
+  "license": "CC0-1.0",
+  "source_note": "All data is synthetic and generated inside the notebook."
+}
